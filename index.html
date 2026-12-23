@@ -122,6 +122,7 @@ button:disabled{opacity:.45;cursor:default}
 .cen{text-align:center}
 </style>
 <style>
+#mp,#cont{color:#17152b;font-weight:600}
 #lob .card{display:grid;gap:12px}#lob h2{font-size:32px}
 #lob input,#chat input{font:inherit;font-size:17px;min-height:44px;border:2px solid #d9ccb2;border-radius:10px;padding:6px 12px;background:#fff;color:var(--ink);width:100%}
 #lob input:focus-visible,#chat input:focus-visible{outline:3px solid #2b6fff;outline-offset:1px}
@@ -939,7 +940,7 @@ const wipe=()=>{sched.forEach(d=>d.pg&&killP({g:d.pg}));sched=[];
  [...cs].forEach(c=>{clearItems(c);killP(c);c.el.remove();rm(inter,c.hb)});cs=[];coons.forEach(r=>{sc.remove(r.g);r.el?.remove()});coons=[];[...boxes].forEach(kill);[...stains].forEach(s=>{sc.remove(s);rm(inter,s)});stains.length=0;
  if(carry){eye.remove(carry.g);carry=null}
  drops.forEach(g=>{sc.remove(g);inter.splice(0,inter.length,...inter.filter(o=>o.userData.g!=g))});drops.length=0;inv=[];held=-1;hold(-1)};
-const startDay=()=>{const D0=G.day;for(const p of guests.values())withP(p,()=>{if(carry){eye.remove(carry.g);carry=null}inv=[];hold(-1);Object.assign(p.me,{x:-5.5+p.id*.55,z:.4+p.id*.35,swing:0})});save();wipe();
+const startDay=()=>{const D0=G.day;for(const p of guests.values())withP(p,()=>{if(carry){eye.remove(carry.g);carry=null}inv=[];hold(-1);Object.assign(p.me,{x:-5.7,z:.4-p.id*.85,swing:0})});save();wipe();
  if(G.stock)PK.forEach(k=>setStock(k,G.stock[k]));else PK.forEach(k=>setStock(k,{snack:9,ramen:8,gim:7,coffee:8,milk:9,water:8}[k]||11));
  const wh=G.wh?[...G.wh]:['coffee','gim','water','snack','ramen','cola'].map(k=>[k,BOX]);if(G.day>1)for(const k in G.order)for(let i=0;i<G.order[k];i++)wh.push([k,BOX]);
  wh.forEach(([k,n])=>mkBox(k,n,...freeSpot()));
@@ -980,7 +981,7 @@ const lock=()=>{if(free)return;try{const p=$('c').requestPointerLock();p&&p.catc
 let lockFail=0,lockAt=0;const goFree=()=>{free=true;show('pause',0);toast('마우스를 누른 채 끌거나 방향키로 둘러보기')};
 document.addEventListener('pointerlockchange',()=>{const on=!!document.pointerLockElement;if(on){lockFail=0;lockAt=performance.now();show('pause',0)}else if(phase=='play'&&!uiOpen&&!free){for(const k in K)K[k]=0;show('pause',1)}});
 $('pause').onclick=()=>{show('pause',0);lock()};
-new MutationObserver(()=>show('leave',net.on)).observe($('pause'),{attributes:true});
+new MutationObserver(()=>{show('leave',net.on);$('pause').querySelector('h2').textContent=net.on?'메뉴':'잠깐 멈춤';$('pause').querySelector('p').textContent=net.on?'같이 하는 중이라 가게는 계속 돌아가. 클릭하면 다시 일하러 감':'클릭하면 다시 일하러 감'}).observe($('pause'),{attributes:true});
 const paused=()=>!$('pause').classList.contains('hide');
 let drag=false,moved=0;
 addEventListener('mousemove',e=>{if(phase!='play'||uiOpen||paused()||performance.now()-lockAt<150||Math.abs(e.movementX)>400)return;if(document.pointerLockElement||(free&&drag)){me.yaw-=e.movementX*.0022;me.pitch=clamp(me.pitch-e.movementY*.0022,-1.45,1.45);moved+=Math.abs(e.movementX)+Math.abs(e.movementY)}});
@@ -1163,7 +1164,7 @@ Object.assign(net,{room:null,code:'',name:'',id:0,q:[],you:{iv:[],h:-1,cr:0,pr:'
  apply(s,y){t=s.t;goalI=s.gl;coolMax=s.cm;Object.assign(G,{money:s.m||0,led:[['x',s.td||0,1]],mental:s.mt??100,cider:s.ci||0,combo:s.cb||0,up:s.up||{},cart:s.ct||{},order:s.or||{}});if(s.man!==undefined&&s.man!=net.man){net.man=G.man=s.man;manShow()}if(s.dk!=dark)setDark(s.dk);
   const tk=JSON.stringify(s.tl);if(tk!=net.tk){net.tk=tk;todo=s.tl.map(o=>['',o[0],o[1]]);drawTodo()}
   const ph=s.ph;if(s.d!=G.day||s.ev!=net.evk||net.gl!=s.gl){G.day=s.d;net.gl=s.gl;if(s.ev){net.evk=G.ev=evKey=s.ev;evDraw();dayUI()}}
-  if(ph!=net.ph){const was=net.ph;net.ph=ph;if(ph!='title')show('lob',0);if(ph=='note'){show('title',0);show('slip',0);show('hud',1);show('note',1);dayUI();Object.assign(me,{x:-5.5+net.id*.55,z:.4+net.id*.35,yaw:-Math.PI*.6,pitch:-.05});phase='note';steps.forEach(o=>o.visible=false)}else if(ph=='play'){if(was===undefined||was=='title'||was=='slip'){Object.assign(me,{x:4.5,z:7.4,yaw:0,pitch:0});dayUI()}phase='play';show('title',0);show('slip',0);show('hud',1);const wait=!$('note').classList.contains('hide');show('note',0);if(!document.pointerLockElement&&!free)show('pause',1);if(wait)toastL('방장이 시작했어')}else if(ph=='slip')phase='slip';else if(ph=='title')phase='wait';drawInv()}
+  if(ph!=net.ph){const was=net.ph;net.ph=ph;if(ph!='title')show('lob',0);if(ph=='note'){show('title',0);show('slip',0);show('hud',1);show('note',1);dayUI();Object.assign(me,{x:-5.7,z:.4-net.id*.85,yaw:-Math.PI*.6,pitch:-.05});phase='note';steps.forEach(o=>o.visible=false)}else if(ph=='play'){if(was===undefined||was=='title'||was=='slip'){Object.assign(me,{x:4.5,z:7.4,yaw:0,pitch:0});dayUI()}phase='play';show('title',0);show('slip',0);show('hud',1);const wait=!$('note').classList.contains('hide');show('note',0);if(!document.pointerLockElement&&!free)show('pause',1);if(wait)toastL('방장이 시작했어')}else if(ph=='slip')phase='slip';else if(ph=='title')phase='wait';drawInv()}
   PK.forEach((k,i)=>{if(SLOT[k].n!=s.st[i])setStock(k,s.st[i])});
   for(const c of[...cs])if(!s.cs.some(o=>o[0]==c.id)){c.meshes=[];killP(c);c.el.remove();rm(inter,c.hb);rm(cs,c)}
   for(const o of s.cs){const c=cs.find(c=>c.id==o[0]);if(!c){if(!net.nd||performance.now()-net.nd>800){net.nd=performance.now();net.do('need',o[0])}continue}c.x=o[1];c.z=o[2];c.ry=o[3];c.st=o[4];c.mv=o[5];c.pat=o[6];c.grum=o[7];c.paid=o[8];c.got.length=o[9]}
@@ -1202,7 +1203,7 @@ if(/^#[A-HJ-NP-Z2-9]{5}$/i.test(location.hash)){$('lin').value=location.hash.sli
 const chatOpen=()=>{show('chat',1);$('chati').value='';$('chati').focus();for(const k in K)K[k]=0};
 $('chati').onkeydown=e=>{e.stopPropagation();if(e.isComposing)return;if(e.key=='Enter'||e.key=='Escape'){const s=cleanT($('chati').value,60);if(e.key=='Enter'&&s){toastL('나: '+s);if(net.guest)net.do('c',s);else net.ev(['c',0,s])}show('chat',0);$('chati').blur()}};
 
-let lt=performance.now();const loop=n=>{const dt=Math.min(.15,(n-lt)/1000);lt=n;if(!window.__stop){tick(dt);render();if(!document.hidden&&phase=='play'&&hq){fpsT+=dt;if(++fpsN>=150){if(fpsN/fpsT<32){hq=false;size();toast('컴퓨터가 힘들어해서 가벼운 모드로 바꿈. G키로 다시 켜기')}fpsN=fpsT=0}}}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+let lt=performance.now();const loop=n=>{const gap=n-lt,dt=Math.min(.15,gap/1000);lt=n;if(gap>400)fpsN=fpsT=0;if(!window.__stop){tick(dt);render();if(!document.hidden&&phase=='play'&&hq){fpsT+=dt;if(++fpsN>=150){if(fpsN/fpsT<32){hq=false;size();toast('컴퓨터가 힘들어해서 가벼운 모드로 바꿈. G키로 다시 켜기')}fpsN=fpsT=0}}}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 if(TEST)window.__g={net,guests,avs,get stainsN(){return stains.length},get prompt(){return $('prompt').textContent},spawn,man:manShow,setDark,get dark(){return dark},get sched(){return sched},prebuild,me,get G(){return G},get cs(){return cs},get target(){return target},get dlg(){return dlg},get phase(){return phase},get cool(){return cool},get t(){return t},get inv(){return inv},get held(){return held},get carry(){return carry},boxes,stains,drops,SLOT,coons:()=>coons,tick,render,cam,ren,get uiOpen(){return uiOpen}};
 }
 </script>

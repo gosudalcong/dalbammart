@@ -242,6 +242,9 @@ kbd{font:600 14px/1 "IBM Plex Sans KR";background:#fff;color:var(--ink);border-r
 #set input[type=range],#set input[type=checkbox]{accent-color:#2f3c68}
 @media(max-height:760px){#toast{top:200px}#inv div{width:64px;height:64px}#inv div img{width:54px;height:54px}#note .card{padding-top:26px}}
 @media(max-width:760px){#goals{grid-template-columns:1fr}#goals button{min-height:0}}
+#goals button[aria-pressed=true] small{color:var(--ink);opacity:.75}
+@media(max-height:820px){#note .card{background-image:repeating-linear-gradient(transparent 0 28px,#cfe0f2 28px 29px);background-position:0 62px;padding:24px 30px 18px 54px}#note h2{font-size:29px;margin-bottom:4px}#note ul{margin-bottom:12px}#note li{font-size:18.5px;line-height:29px}#note li::before{top:11px}}
+@media(max-height:640px){#note .card{max-width:700px;background-image:repeating-linear-gradient(transparent 0 25px,#cfe0f2 25px 26px);background-position:0 54px;padding-top:18px}#note li{font-size:17px;line-height:26px}#title h1{font-size:58px}#goals button{min-height:88px;padding:8px 12px}#goals button svg{width:26px;height:26px}#title p{margin:8px 0 12px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -683,7 +686,7 @@ Object.keys(COLD).forEach((k,i)=>{const x=-.65+i*1.9;for(const y of LEV){rb(1.8,
 
 /* ---------- 크리스마스 장식과 바깥 ---------- */
 const LBL=[[],[],[],[]],LM=[0,1,2,3].map(()=>MB({vertexColors:true})),BG=new T.SphereGeometry(1,6,4),BC=['#ff4a3a','#ffd24a','#4affa0','#5ab4ff','#ff7ad0'];
-const bulb=(x,y,z,r,i)=>LBL[i%4].push([BG,mv(x,y,z,0,0,0,r),C(BC[i%5])]);
+const BG2=new T.SphereGeometry(1,9,6),bulb=(x,y,z,r,i)=>LBL[i%4].push([r>.03?BG2:BG,mv(x,y,z,0,0,0,r),C(BC[i%5])]);
 const YU=new T.Vector3(0,1,0),spike=(x,y,z,dx,dy,dz,r,l,c,p=at,n=4)=>{const v=new T.Vector3(dx,dy,dz).normalize(),o=add3(new T.ConeGeometry(r,l,n),c,x+v.x*l*.5,y+v.y*l*.5,z+v.z*l*.5,p);o.quaternion.setFromUnitVectors(YU,v);o.castShadow=false;return o};
 const GR=['#1f6b45','#2a8055','#17573a'];
 const swag=(a,b,sag,o={})=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),L=A.distanceTo(B),pts=[];for(let i=0;i<=10;i++){const k=i/10,p=A.clone().lerp(B,k);p.y-=sag*4*k*(1-k);pts.push(p)}const cv=new T.CatmullRomCurve3(pts);
@@ -769,7 +772,7 @@ const footprint=(x,z,a,s)=>{const o=steps[stepI++%steps.length];o.visible=true;o
 /* 바닥 반사 */
 var rtMS=(w,h)=>{};const rtM=mkRT(8,8),mirC=new T.PerspectiveCamera(),mirM=new T.Matrix4(),mirU={tMir:{value:rtM.texture},uMir:{value:mirM},kMir:{value:0}};
 rtMS=(w,h)=>rtM.setSize(w,h);size();
-const mirror=()=>{const on=hq&&phase!='title'&&phase!='';mirU.kMir.value=on&&me.z>-7&&me.z<9?1:0;if(!mirU.kMir.value)return;cam.updateMatrixWorld();const p=new T.Vector3().setFromMatrixPosition(cam.matrixWorld),d=cam.getWorldDirection(new T.Vector3());mirC.position.set(p.x,-p.y,p.z);mirC.up.set(0,-1,0);const u=new T.Vector3(0,1,0).applyQuaternion(cam.quaternion);mirC.up.set(u.x,-u.y,u.z);mirC.lookAt(p.x+d.x,-p.y-d.y,p.z+d.z);mirC.projectionMatrix.copy(cam.projectionMatrix);mirC.updateMatrixWorld();mirC.matrixWorldInverse.copy(mirC.matrixWorld).invert();
+const TEST0=location.protocol=='file:';const mirror=()=>{const on=hq&&phase!='title'&&phase!='';const cn=me.x<-4.4&&me.z>.9&&me.z<5.8;mirU.kMir.value=on&&me.z>-7&&me.z<9&&!cn?1:0;if(!mirU.kMir.value){mirror.f=0;return}if((mirror.f=(mirror.f||0)+1)%2==0&&!TEST0)return;cam.updateMatrixWorld();const p=new T.Vector3().setFromMatrixPosition(cam.matrixWorld),d=cam.getWorldDirection(new T.Vector3());mirC.position.set(p.x,-p.y,p.z);mirC.up.set(0,-1,0);const u=new T.Vector3(0,1,0).applyQuaternion(cam.quaternion);mirC.up.set(u.x,-u.y,u.z);mirC.lookAt(p.x+d.x,-p.y-d.y,p.z+d.z);mirC.projectionMatrix.copy(cam.projectionMatrix);mirC.updateMatrixWorld();mirC.matrixWorldInverse.copy(mirC.matrixWorld).invert();
  mirM.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mirC.projectionMatrix).multiply(mirC.matrixWorldInverse);const a=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;cam.visible=false;const hid=me.z<4;if(hid)OUTM.forEach(m=>m.visible=false);ren.setRenderTarget(rtM);ren.render(sc,mirC);OUTM.forEach(m=>m.visible=true);cam.visible=true;ren.shadowMap.autoUpdate=a};
 floorM.onBeforeCompile=s=>{Object.assign(s.uniforms,mirU);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform mat4 uMir;varying vec4 vMir;').replace('#include <project_vertex>','#include <project_vertex>\nvMir=uMir*modelMatrix*vec4(position,1.);');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tMir;uniform float kMir;varying vec4 vMir;').replace('#include <opaque_fragment>','if(kMir>.5){vec2 q=vMir.xy/vMir.w;vec3 r=texture2D(tMir,q).rgb*.28;for(int i=0;i<6;i++){float a=float(i)*1.047;r+=texture2D(tMir,q+vec2(cos(a),sin(a)*1.7)*.0055).rgb*.12;}float f=1.-max(dot(normalize(vViewPosition),normal),0.);outgoingLight=mix(outgoingLight,min(r,vec3(1.6)),.1+.5*pow(f,2.2));}\n#include <opaque_fragment>')};
